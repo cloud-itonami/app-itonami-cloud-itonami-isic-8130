@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8130
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.landscapecaremaintenance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8130")
+  (:iri-base "https://itonami.cloud/ns/landscape-care-maintenance#")
+
+  (class :landscape-care-maintenance/SiteContract
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/siteName :landscape-care-maintenance/siteAddress :landscape-care-maintenance/contractStart :landscape-care-maintenance/contractEnd :landscape-care-maintenance/chemicalAllowed :landscape-care-maintenance/irrigationScope])
+    (:invariant "No care operation may transition to approved status unless all governor hard gates evaluate true for the proposed operation's site contract,")
+    (:meaning "Closed-operation-allowlist and hard-gate enforcement actor that evaluates every proposed care operation against applicator-license validity,"))
+
+  (class :landscape-care-maintenance/ApplicatorLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/licenseeName :landscape-care-maintenance/licenseNumber :landscape-care-maintenance/certificationLevel :landscape-care-maintenance/licenseExpiry :landscape-care-maintenance/equipmentCalibrated :landscape-care-maintenance/lastCalibrationDate])
+    (:invariant "The advisor may only propose operations; it must never directly approve, dispatch, or execute any care operation. All proposals pass through")
+    (:meaning "LLM proposal-only advisor (deterministic mock advisor for demo and test environments) that suggests care operations based on site conditions"))
+
+  (class :landscape-care-maintenance/CareOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/operationType :landscape-care-maintenance/scheduledDate :landscape-care-maintenance/completedDate :landscape-care-maintenance/roboticsAssisted :landscape-care-maintenance/windSpeedBuffer :landscape-care-maintenance/status])
+    (:invariant "Chemical application operations are rejected if the assigned applicator's license is expired, equipment calibration is stale, wind speed exc")
+    (:meaning "Sub-gate within the governor that specifically restricts chemical treatment operations to licensed applicators with valid, unexpired license"))
+
+  (class :landscape-care-maintenance/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/memberName :landscape-care-maintenance/role :landscape-care-maintenance/safetyTrainingComplete :landscape-care-maintenance/dispatchEligible :landscape-care-maintenance/hireDate])
+    (:invariant "An irrigation compliance record with a stewardship score below 0.5 or a violation flag set to true must trigger a mandatory review before an")
+    (:meaning "Tracks irrigation compliance records and computes stewardship scores to ensure water usage stays within regulatory and ecological limits for"))
+
+  (class :landscape-care-maintenance/IrrigationComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/complianceCode :landscape-care-maintenance/waterUsageLiters :landscape-care-maintenance/complianceDate :landscape-care-maintenance/violationFlag :landscape-care-maintenance/stewardshipScore])
+    (:invariant "Treatment history records are immutable once logged; corrections require a new record with a reference to the original, preserving full audi")
+    (:meaning "Persistent append-only ledger maintaining the grounds-maintenance company's own treatment history, ensuring the company owns its licensing a"))
+
+  (class :landscape-care-maintenance/TreatmentHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:landscape-care-maintenance/DomainGovernedArtifact])
+    (:primary-key :landscape-care-maintenance/entityId)
+    (:required [:landscape-care-maintenance/entityId :landscape-care-maintenance/treatmentType :landscape-care-maintenance/productIdentifier :landscape-care-maintenance/applicationDate :landscape-care-maintenance/dosagePerHectare :landscape-care-maintenance/reentryIntervalHours])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A persistent record of chemical or non-chemical treatments applied to a site, forming the grounds-maintenance company's own treatment history rather than a rented platform record."))
+
+  (relation :landscape-care-maintenance/siteContractOperations
+    (:from :landscape-care-maintenance/SiteContract)
+    (:to :landscape-care-maintenance/CareOperation)
+    (:foreign-key :landscape-care-maintenance/entityId))
+
+  (relation :landscape-care-maintenance/applicatorLicenseOperations
+    (:from :landscape-care-maintenance/ApplicatorLicense)
+    (:to :landscape-care-maintenance/CareOperation)
+    (:foreign-key :landscape-care-maintenance/entityId))
+
+  (relation :landscape-care-maintenance/crewMemberOperations
+    (:from :landscape-care-maintenance/CrewMember)
+    (:to :landscape-care-maintenance/CareOperation)
+    (:foreign-key :landscape-care-maintenance/entityId))
+
+  (relation :landscape-care-maintenance/siteContractIrrigationRecords
+    (:from :landscape-care-maintenance/SiteContract)
+    (:to :landscape-care-maintenance/IrrigationComplianceRecord)
+    (:foreign-key :landscape-care-maintenance/entityId))
+
+  (relation :landscape-care-maintenance/careOperationTreatmentHistory
+    (:from :landscape-care-maintenance/CareOperation)
+    (:to :landscape-care-maintenance/TreatmentHistory)
+    (:foreign-key :landscape-care-maintenance/entityId))
+
+  (action :landscape-care-maintenance/register-site-contract
+    (:target :landscape-care-maintenance/SiteContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new site contract with scope boundaries, chemical allowances, and irrigation compliance scope. Required before any care operation can be proposed for the site."))
+
+  (action :landscape-care-maintenance/propose-care-operation
+    (:target :landscape-care-maintenance/CareOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed care operation (mowing, trimming, irrigation, or chemical application) for governor evaluation. The landscape-care governor evaluates hard gates including applic"))
+
+  (action :landscape-care-maintenance/approve-care-operation
+    (:target :landscape-care-maintenance/CareOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a proposed care operation after all governor hard gates have been satisfied. Transitions the operation status from proposed to approved and records the approving operator"))
+
+  (action :landscape-care-maintenance/record-irrigation-compliance
+    (:target :landscape-care-maintenance/IrrigationComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an irrigation compliance check for a site, capturing water usage, stewardship score, and any violation flags detected during the irrigation cycle."))
+
+  (action :landscape-care-maintenance/log-treatment-application
+    (:target :landscape-care-maintenance/TreatmentHistory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a chemical or non-chemical treatment application against a care operation, recording product details, dosage, and reentry interval for the company's own treatment history."))
+
+  (action :landscape-care-maintenance/update-crew-dispatch-eligibility
+    (:target :landscape-care-maintenance/CrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates a crew member's dispatch eligibility based on safety training completion, license status, or role changes. Revokes eligibility if required certifications have lapsed."))
+
+)
