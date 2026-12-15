@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-813-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8130",
+  "ontologySha256": "8566947f9b9b4bf6657231cd573784b80d9b2f02c4de013e560a451e89d585b6",
+  "ontologyMetadataSha256": "051c921f0cd6cb0605c2da2eb3defa4107719a65b01a3085d348602f84f0ee54",
+  "sdkTreeSha256": "3adeaa001adbcf492bc82cbf956f6808ce95cadc29ac7ef4de8ffcefcdbe3e82",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7b3f73b329b5fe05f882128f38cc0cca9776b5d48957bc86adc3cdb523472be2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e2dc8b2fb8dcfb93e5e677df4329c57a22704933bee48b776f051b427be1fb76"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a9be92a98915bfa4618c63a3da1f3094063fdbcfa62d95233c90b026939bc80a"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCareOperation.ts",
+      "sha256": "8b07a0f42a57bb3b67b28866ed881e55c31e7b2164206af06f8004d7986e8b27"
+    },
+    {
+      "path": "sdk/ontology/actions/logTreatmentApplication.ts",
+      "sha256": "4b716d5bef2a6e5adad417debf6a77c743ae24630da53b029bc88875a528a0d3"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeCareOperation.ts",
+      "sha256": "d7f0a53985b00989527cd23901c790520f36723d870a3cac28c8631b4c95c7c3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordIrrigationCompliance.ts",
+      "sha256": "b888d18da309b92336f158c5a4168b0582a6e4c511dfdb2125c5e4f7c6f0b475"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSiteContract.ts",
+      "sha256": "2716f9bc0c49914b2a38ea8751d2dcbd4870ac605f0b8a0d3f184d07d639ec7a"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCrewDispatchEligibility.ts",
+      "sha256": "dbfef1f9ddc220dd208a89c8a193d6ed4641e9c394dca3924f222320b40537b0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5f139b07e6bc8c930fb3caab1c923a0f0d1f4b8dcca054cb654bb23ea73a4a13"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ebe0f0cf5f1a658b59edb556f68894ff5a59429556288565b6cd4c26edfaf8e4"
+    },
+    {
+      "path": "sdk/ontology/objects/ApplicatorLicense.ts",
+      "sha256": "7766051e390e4146236171d9a9b3afe9730ecc775fd6fc1e87053ed8fb85c542"
+    },
+    {
+      "path": "sdk/ontology/objects/CareOperation.ts",
+      "sha256": "932608157132f77f6c11bb0e6104c85a196cf6f28c0708ae4434906e48cf9bc0"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewMember.ts",
+      "sha256": "624f3c949822ca07c2a39b6245b71771faacb8ee34c4828a293ca2b1dbe319cd"
+    },
+    {
+      "path": "sdk/ontology/objects/IrrigationComplianceRecord.ts",
+      "sha256": "2179dc5ec2a08856fe21cc4d00eb3560fcf949c9fe366208d509d1ae2da8f4ed"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteContract.ts",
+      "sha256": "ae6cb0483ae6064c35f528f4523fb2d9d95b0c028e4fff0b5d65258478395946"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentHistory.ts",
+      "sha256": "f721d36b88fdeb167b81ed0979f3cf949c010fce4cc53e96fc896f1643058688"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
