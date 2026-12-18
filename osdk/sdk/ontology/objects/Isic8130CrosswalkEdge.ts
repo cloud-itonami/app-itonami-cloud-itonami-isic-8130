@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareOperation } from './CareOperation.js';
-import type { IrrigationComplianceRecord } from './IrrigationComplianceRecord.js';
+import type { Isic8130ConceptNode } from './Isic8130ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SiteContract {
+export namespace Isic8130CrosswalkEdge {
   export type PropertyKeys =
-    | 'chemicalAllowed'
-    | 'contractEnd'
-    | 'contractStart'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'irrigationScope'
-    | 'siteAddress'
-    | 'siteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly irrigationRecords: IrrigationComplianceRecord.ObjectSet;
-    readonly operations: CareOperation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8130ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalAllowed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chemicalAllowed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractEnd'
+     *   display name: 'ConceptNodeId'
      */
-    readonly contractEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractStart'
-     */
-    readonly contractStart: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace SiteContract {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace SiteContract {
     /**
      *   property status: active
      *
-     *   display name: 'IrrigationScope'
+     *   display name: 'MappingRelation'
      */
-    readonly irrigationScope: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly siteAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace SiteContract {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SiteContract, SiteContract.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8130CrosswalkEdge, Isic8130CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteContract.Props = keyof SiteContract.Props,
-  > = $Osdk.Instance<SiteContract, OPTIONS, K>;
+    K extends keyof Isic8130CrosswalkEdge.Props = keyof Isic8130CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8130CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteContract.Props = keyof SiteContract.Props,
+    K extends keyof Isic8130CrosswalkEdge.Props = keyof Isic8130CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SiteContract extends $ObjectTypeDefinition {
+export interface Isic8130CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SiteContract';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8130CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SiteContract.ObjectSet;
-    props: SiteContract.Props;
-    linksType: SiteContract.Links;
-    strictProps: SiteContract.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SiteContract';
-    description: 'A registered contract governing ongoing care and maintenance of a specific grounds site, including scope boundaries, chemical treatment allowances, and water-stewardship constraint';
-    displayName: 'Site Contract';
+    objectSet: Isic8130CrosswalkEdge.ObjectSet;
+    props: Isic8130CrosswalkEdge.Props;
+    linksType: Isic8130CrosswalkEdge.Links;
+    strictProps: Isic8130CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8130CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8130 concepts to external registries.';
+    displayName: 'ISIC-8130 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface SiteContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      irrigationRecords: $ObjectMetadata.Link<IrrigationComplianceRecord, true>;
-      operations: $ObjectMetadata.Link<CareOperation, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8130ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalAllowed'
+       *   display name: 'CanonicalTargetId'
        */
-      chemicalAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractEnd'
+       *   display name: 'ConceptNodeId'
        */
-      contractEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractStart'
-       */
-      contractStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface SiteContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface SiteContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IrrigationScope'
+       *   display name: 'MappingRelation'
        */
-      irrigationScope: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      siteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface SiteContract extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SiteContract';
+    rid: 'ri.Isic8130CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SiteContract = {
+export const Isic8130CrosswalkEdge = {
   type: 'object',
-  apiName: 'SiteContract',
+  apiName: 'Isic8130CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SiteContract',
+    rid: 'ri.Isic8130CrosswalkEdge',
   },
-} satisfies SiteContract & { internalDoNotUseMetadata: { rid: string } } as SiteContract;
+} satisfies Isic8130CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8130CrosswalkEdge;

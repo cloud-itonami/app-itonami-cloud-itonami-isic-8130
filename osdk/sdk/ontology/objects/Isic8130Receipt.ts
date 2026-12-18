@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteContract } from './SiteContract.js';
-import type { ApplicatorLicense } from './ApplicatorLicense.js';
-import type { CrewMember } from './CrewMember.js';
-import type { TreatmentHistory } from './TreatmentHistory.js';
+import type { Isic8130SchemeEntry } from './Isic8130SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareOperation {
+export namespace Isic8130Receipt {
   export type PropertyKeys =
-    | 'completedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationType'
-    | 'roboticsAssisted'
-    | 'scheduledDate'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'windSpeedBuffer';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicatorLicense: $SingleLinkAccessor<ApplicatorLicense>;
-    readonly crewMember: $SingleLinkAccessor<CrewMember>;
-    readonly siteContract: $SingleLinkAccessor<SiteContract>;
-    readonly treatmentRecords: TreatmentHistory.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8130SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace CareOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace CareOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsAssisted'
+     *   display name: 'ReceiptId'
      */
-    readonly roboticsAssisted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,41 +118,41 @@ export namespace CareOperation {
     /**
      *   property status: active
      *
-     *   display name: 'WindSpeedBuffer'
+     *   display name: 'VerifiedAt'
      */
-    readonly windSpeedBuffer: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareOperation, CareOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8130Receipt, Isic8130Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperation.Props = keyof CareOperation.Props,
-  > = $Osdk.Instance<CareOperation, OPTIONS, K>;
+    K extends keyof Isic8130Receipt.Props = keyof Isic8130Receipt.Props,
+  > = $Osdk.Instance<Isic8130Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperation.Props = keyof CareOperation.Props,
+    K extends keyof Isic8130Receipt.Props = keyof Isic8130Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareOperation extends $ObjectTypeDefinition {
+export interface Isic8130Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareOperation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8130Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareOperation.ObjectSet;
-    props: CareOperation.Props;
-    linksType: CareOperation.Links;
-    strictProps: CareOperation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareOperation';
-    description: "A single dispatched care operation (mowing, trimming, irrigation management, or chemical application) executed at a site, governed by the landscape-care governor's hard gates.";
-    displayName: 'Care Operation';
+    objectSet: Isic8130Receipt.ObjectSet;
+    props: Isic8130Receipt.Props;
+    linksType: Isic8130Receipt.Links;
+    strictProps: Isic8130Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8130Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8130.';
+    displayName: 'ISIC-8130 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface CareOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicatorLicense: $ObjectMetadata.Link<ApplicatorLicense, false>;
-      crewMember: $ObjectMetadata.Link<CrewMember, false>;
-      siteContract: $ObjectMetadata.Link<SiteContract, false>;
-      treatmentRecords: $ObjectMetadata.Link<TreatmentHistory, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8130SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface CareOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface CareOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'OntologyVerificationState'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsAssisted'
+       *   display name: 'ReceiptId'
        */
-      roboticsAssisted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,25 +253,25 @@ export interface CareOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WindSpeedBuffer'
+       *   display name: 'VerifiedAt'
        */
-      windSpeedBuffer: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareOperation';
+    rid: 'ri.Isic8130Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareOperation = {
+export const Isic8130Receipt = {
   type: 'object',
-  apiName: 'CareOperation',
+  apiName: 'Isic8130Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareOperation',
+    rid: 'ri.Isic8130Receipt',
   },
-} satisfies CareOperation & { internalDoNotUseMetadata: { rid: string } } as CareOperation;
+} satisfies Isic8130Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8130Receipt;

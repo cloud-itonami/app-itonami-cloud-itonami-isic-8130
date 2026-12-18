@@ -1,6 +1,6 @@
-export { ApplicatorLicense } from './objects/ApplicatorLicense.js';
-export { CareOperation } from './objects/CareOperation.js';
-export { CrewMember } from './objects/CrewMember.js';
-export { IrrigationComplianceRecord } from './objects/IrrigationComplianceRecord.js';
-export { SiteContract } from './objects/SiteContract.js';
-export { TreatmentHistory } from './objects/TreatmentHistory.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8130ConceptNode } from './objects/Isic8130ConceptNode.js';
+export { Isic8130CrosswalkEdge } from './objects/Isic8130CrosswalkEdge.js';
+export { Isic8130Receipt } from './objects/Isic8130Receipt.js';
+export { Isic8130SchemeEntry } from './objects/Isic8130SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
